@@ -35,7 +35,7 @@ public class GlobalExceptionHandler {
         ex.getBindingResult().getFieldErrors()
                 .forEach(err -> fieldErrors.put(err.getField(), err.getDefaultMessage()));
 
-        Map<String, Object> body = baseBody(HttpStatus.BAD_REQUEST, "Validation xətası");
+        Map<String, Object> body = baseBody(HttpStatus.BAD_REQUEST, "Validation error");
         body.put("errors", fieldErrors);
         return ResponseEntity.badRequest().body(body);
     }
